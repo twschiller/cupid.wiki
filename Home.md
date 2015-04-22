@@ -1,60 +1,72 @@
-<table cellpadding='0' border='0' cellspacing='0'>
-<tr><td>
+# Getting Started with Cupid #
 
-<h2>Cupid gives you the information you need <i>when</i>, <i>where</i>, and <i>how</i> you need it.</h2>
+This page provides an overview of Cupid and a basic feature walk-through.
 
-Cupid is an information mash-up and visualization plug-in for Eclipse. The goal of Cupid is to give you immediate access to the information you need to gain insight into your project and team.<br>
-<br>
-Cupid can help answer many questions that arise during development, for example:<br>
-<ul><li>Who should I contact about this file? (who is the file's most frequent committer?)<br>
-</li><li>Which parts of a debugging stack trace correspond to recently changed files?<br>
-</li><li>What has Susan been working on?</li></ul>
+_This wiki is a work in progress, and parts of it may still be under construction_
 
-Generally, to answer these types of questions, you'd need to click around multiple views and dialogs, which is tedious and interrupts your flow. For commonly occurring questions, you might write a plug-in, but this requires learning the Eclipse plug-in system and finding the right API hooks for the plug-in (if it has any public hooks!). Cupid enables you to answer these questions <i>in a few clicks, not hours.</i>
 
-<table cellpadding='0' border='0' cellspacing='0'>
-<blockquote><tr><td><b>View <a href='Installation.md'>Installation Options</a></b> or <b>Install via Eclipse Marketplace:</b></td><td><a href='http://marketplace.eclipse.org/marketplace-client-intro?mpc_install=635597' title='Drag and drop into a running Eclipse Indigo workspace to install Cupid'><img src='http://marketplace.eclipse.org/sites/all/modules/custom/marketplace/images/installbutton.png' align='top' /></a></td></tr>
-</table></blockquote>
 
-<h3>Feature Highlights</h3>
+## What is Cupid? ##
 
-<ul><li>Selection Inspector View: view information about the currently selected workbench item<br>
-</li><li>Conditional Formatting: highlight tree and table items just by writing a rule snippet (with auto-complete)<br>
-</li><li>Pipeline Wizard: combine information from multiple sources without coding</li></ul>
+Cupid is an information mash-up and visualization plug-in for Eclipse. Cupid lets you combine information from any plug-ins by mixing together data sources and scripts, and visualize the information using views such as charts and highlighting. The goal of Cupid is to give you immediate access the information you need to gain insight into your project and team.
 
-<h3>Video Demos</h3>
+Cupid can help answer and gain insight into many questions that arise during development, for example:
 
-Here are a couple videos demonstrating the use of Cupid to answer team and task questions.<br>
-<br>
-<table><thead><th> <a href='http://www.youtube.com/watch?feature=player_embedded&v=240tzxIX6cI' target='_blank'><img src='http://img.youtube.com/vi/240tzxIX6cI/0.jpg' width='300' height=250 /></a> </th><th> <a href='http://www.youtube.com/watch?feature=player_embedded&v=1-buyA0xGyM' target='_blank'><img src='http://img.youtube.com/vi/1-buyA0xGyM/0.jpg' width='300' height=250 /></a> </th></thead><tbody></tbody></table>
+  * Who should I contact about this file? (who is the file's most frequent committer?)
+  * Which parts of a debugging stack trace correspond to recently changed files?
+  * What has Susan been working on?
 
-<h2>Target Audience / Developers</h2>
+## Why Use Cupid? ##
 
-Cupid is targeted at developers working on teams that use one or more Eclipse plug-ins in their daily work. Cupid enables these developers answer questions about their project and team by pulling, combining, and visualizing information from multiple sources. Cupid works especially well for developers using version control plug-ins such as MercurialEclipse and EGit in order to incorporate team information when developing, testing, and debugging.<br>
-<br>
-<h2>System Requirements</h2>
+Plug-ins such as version control, task management, debugging, and testing provide information about your project. Together, they provide insight into your project and team, including how they have evolved over time. However, in many cases, these plug-ins don't show information in the form that's best suited for a for answering a particular question. Additionally, these plug-ins rarely share information in a way that can be combined.
 
-Cupid requires Eclipse 3.7.2 (Indigo SR2), Eclipse 4.x, or later.<br>
-<br>
-<h2>Project History</h2>
+Cupid is a framework for seamlessly pulling information out of these plug-ins, performing analysis, and visualizing the results.
 
-Cupid is developed at the <a href='http://cs.washington.edu'>University of Washington</a> by <a href='http://toddschiller.com'>Todd Schiller</a>.<br>
-<br>
-<ul><li>August, 2013: We've released a Beta version of Cupid. We welcome bug reports, comments, and feature requests!<br>
-</li><li>July, 2013: We're finishing up a major new release of Cupid. Major improvements include support for multiple inputs / outputs per component, and snippet editing for formatting rules. You can download nightly builds on the <a href='Installation.md'>Installation</a> page.<br>
-</li><li>January, 2013: We released an alpha version of Cupid that only supports single input / output capabilities and scripts<br>
-</li><li>November, 2012: A proof-of-concept version of Cupid is available that illustrates pipe-lining and visualization (see video above)</li></ul>
+## Getting Cupid ##
 
-<h2>Related Projects</h2>
+Instructions for installing the Cupid Eclipse plug-in can be found on the [Installation](Installation) page. We recommend that you install the _nightly_ release, as there have been numerous significant improvements since the alpha release.
 
-There are numerous scripting environments for Eclipse supporting a broad range of languages including Javascript, Groovy, Python, and Ruby. A listing can be found on the <a href='http://wiki.eclipse.org/E4/Scripting'>E4 project incubator page</a>. Cupid differs from these projects in that Cupid's goal is to provide contextual information quickly, not automate tasks.<br>
-<br>
-<h2>Feedback</h2>
+The Cupid update site includes features for improved integration with MercurialEclipse, EGit, and Mylyn. These features are _optional_, we suggest you install the features for whichever plug-ins you're using.
 
-Please send feedback to <b>todd dot schiller at gmail dot com</b>. Anonymous feedback can be submitted using the <b><a href='https://docs.google.com/forms/d/19XnQNNgGvgClixZvtGzvS8P1FRPIx-JR9wICccQadJE/viewform'>Anonymous Feedback Form</a></b>.<br>
-<br>
-</td>
-<td align='left' cellspacing='10' valign='top'>
-</td>
-</tr>
-</table>
+## Running Cupid (Walkthrough) ##
+
+This section provides a walk-through of Cupid's features.
+
+### Viewing Available Information Sources / Scripts (Capabilities) ###
+
+When you restart Eclipse after the installation, a good first step is to view the list of available Cupid capabilities. Capabilities are scripts / components / methods that take an input and produce an output. To view the list of available capabilities, open the "Bulletin Board View" by going to `Window -> Show View -> Other... -> Cupid` and selecting "Cupid Capabilities".
+
+Each capability has a name, description, one or more inputs, one or more options (optional inputs), and one or more outputs. For example, the "Last Modified" capability has the the description "The file's last modified date". Unsurprisingly, it has the input type `IFile` and the output type `Date`. The list of capabilities will differ depending on which Cupid features you installed.
+
+### Viewing Contextual Information with the Selection Inspector ###
+
+To see the "Last Modified" capability in action, we'll open the "Selection Inspector" which displays information about whatever table/tree item you select in Eclipse. To do so, go to `Window -> Show View -> Other... -> Cupid` and select "Selection Inspector".
+
+With the Selection Inspector window open, select a file from the Package Explorer (e.g., a Java file). You'll see multiple rows with the name of a capability and a value, similar to what you see when using the expression explorer in the Eclipse debugger. The first row called "Selected Object" contains the object information for the selected object --- you can expand the rows to see the object's fields and getter methods. Clicking a row will show the associated text, as when debugging. Since you've clicked a compilation unit, you will see a row for the "Last Modified" capability, which shows the date that the file was last modified.
+
+The Selection Inspect shows single input capabilities that are compatible with the selection; a capability is compatible with a selection if the selection is a subclass of the capability's input type, or if the selection can be adapted to the input type. Cupid includes many basic adapters, e.g., to convert from a compilation unit to a file. You can define additional adapters via the `edu.washington.cs.cupid.typeAdapters` extension point.
+
+### Visualizing Information with Charts ###
+
+Cupid provides both histograms and pie charts for visualizing information. As with the Selection Inspector, charts are based on the table/tree entries you select in Eclipse.
+
+Suppose you want to chart the day of the week each file was modified. Open the Bulletin Board View (i.e., the list of available capabilities), right-click the row for the "Last Modified" capability and select "Create Pie Chart". This will open the Pie Chart View. Select the `getDay` entry from the outputs drop-down. Now select a few Java files --- the pie chart will show the days when the files were modified (with 0 corresponding to Sunday).
+
+### Highlighting Information with Conditional Formatting Rules ###
+
+Conditional formatting rules are rules that determine when the default coloring / font for a table or tree entry should be overridden. Since you define the rules for a particular data type, and not for a particular view, these are helpful for highlighting information throughout Eclipse. To define a rule, you'll select an input type, a capability (optional), and write a Java snippet that returns either `true` or `false`.
+
+To get started with formatting, let's define a rule to highlight files that were last modified on a particular date.
+
+The quickest way to create a rule is to right-click the element(s) you want to create a rule for and select `Cupid -> Create Formatting Rule`.
+Do this for Java file. In the Wizard that opens, select the `IFile` type from the drop-down since we'd like the rule to apply to all files, and not just Java compilation units. Next, select the "Last Modified" capability.
+
+The next step is to define the predicate. The `val` variable in the code snippet the output of the capability (or the object, if not capability is selected). Auto-completion should work when defining a rule, just as when writing Java code. Let's specify that we want to highlight files last modified on March 4th (or another day of your choosing):
+
+```
+return val.getMonth() == 2 && val.getDate() == 4
+```
+
+Clicking the "Next" button will take you to the formatting definition page. Enter a rule for the name (or keep the default name). Let's highlight these files in yellow, so click the Background Color button and select yellow. Click "Finish" to complete creating the rule.
+
+Now files last modified on the date you specified will be highlighted (in some cases you have to re-expand the nodes in the tree to have the new formatting rules take effect).
