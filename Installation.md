@@ -4,7 +4,7 @@ Cupid can be installed and updated automatically using Eclipse's built in instal
 
 | Beta | http://cupid.eclipselabs.org.codespot.com/hg-history/stable/releases/beta/ |
 |:-----|:---------------------------------------------------------------------------|
-| Nightly Build Snapshot | http://cupid.eclipselabs.org.codespot.com/hg-history/stable/snapshots/nightly/ |
+| Snapshot Build | http://cupid.eclipselabs.org.codespot.com/hg-history/stable/snapshots/nightly/ |
 
 The "Cupid Optional Plug-ins" Feature will install all Cupid plug-ins that are compatible with your system; it's designed for use with the Eclipse Marketplace, we suggest you individually specify the additional plug-ins to install when using the update site.
 
@@ -12,7 +12,7 @@ Instructions for installing plug-ins are available on the Eclipse website: [addi
 
 **Note: We don't currently offer signed binaries.** When installing Cupid from the update site, Eclipse will show a security warning that "you are installing software that contains unsigned content." Click OK to continue with installation (unless you have reason to believe that your connection with the Google Code server has been compromised).
 
-**Having problems installing Cupid?** Send email to `tws@cs.washington.edu`.
+**Having problems installing Cupid?** Send email to `todd.schiller@gmail.com`.
 
 ## System Requirements ##
 Cupid requires Eclipse 3.7.2 (Indigo SR2), Eclipse 4.x, or later.
